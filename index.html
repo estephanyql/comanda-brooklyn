@@ -98,16 +98,7 @@ try {
   dbRef = firebase.database().ref("comanda_estado");
 } catch (e) {}
 
-var LOGO = "data:image/svg+xml;utf8," + encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
-  '<circle cx="60" cy="60" r="58" fill="#ffffff" stroke="#394b1c" stroke-width="4"/>' +
-  '<circle cx="60" cy="60" r="50" fill="none" stroke="#4b6226" stroke-width="1.5" stroke-dasharray="3,2"/>' +
-  '<path d="M40 48 h34 v18 c0 10 -8 17 -17 17 s-17 -7 -17 -17 z" fill="#394b1c"/>' +
-  '<path d="M74 52 h6 c5 0 8 3 8 8 s-3 8 -8 8 h-6" fill="none" stroke="#394b1c" stroke-width="4"/>' +
-  '<path d="M49 38 q-3 -5 0 -10 M57 38 q-3 -5 0 -10 M65 38 q-3 -5 0 -10" fill="none" stroke="#b4552d" stroke-width="2.5" stroke-linecap="round"/>' +
-  '<text x="60" y="99" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#23262b">BROOKLYN</text>' +
-  '</svg>'
-);
+var LOGO = "logo.png";
 
 var P=function(c,l){return l.map(function(x,i){return {id:c[0]+i,nome:x[0],preco:x[1],cat:c}})};
 var CAT0=[].concat(
