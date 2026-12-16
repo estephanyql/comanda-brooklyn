@@ -272,7 +272,7 @@ function canAdm(){return needLogin()?!!(ui.user&&ui.user.admin):(!S.cfg.pin||ui.
 function viewLogin(){
  var h='<header class="top"><img src="'+LOGO+'" alt="Brooklyn Café"><h1>Brooklyn Café<small>Entrar no sistema de comandas</small></h1></header><main><div class="sub">Quem é você?</div><div class="grid">';
  S.func.forEach(function(f){h+='<button class="mesa'+(ui.lu===f.id?' on':'')+'" data-a="pickU" data-v="'+f.id+'"><b style="font-size:19px;line-height:1.2">'+esc(f.nome)+'</b></button>'});
- if(S.cfg.pin)h+='<button class="mesa'+(ui.lu==="adm"?' on':'')+'" data-a="pickU" data-v="adm"><b style="font-size:19px;line-height:1.2">Administrador</b></button>';
+ if(S.cfg.pin)h+='<button class="mesa'+(ui.lu==="adm"?' on':'')+'" data-a="pickU" data-v="adm"><b style="font-size:19px;line-height:1.2">ADM</b></button>';
  h+='</div>';
  if(!S.func.length&&!S.cfg.pin)h+='<div class="vazio">Carregando equipe ou aguardando configuração do administrador...</div>';
  if(ui.lu)h+='<label class="f" style="margin-top:14px">PIN<input id="lp" type="password" inputmode="numeric" autocomplete="off"></label>'+(ui.erro?'<p style="color:var(--tel);margin:0 0 10px">'+ui.erro+'</p>':'')+'<div class="acts"><button class="btn" data-a="login">Entrar</button></div>';
