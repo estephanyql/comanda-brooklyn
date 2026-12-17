@@ -156,7 +156,11 @@ if(dbRef){
       S.cfg=Object.assign(S.cfg,rem.cfg||{});
       if(!S.cfg.pin)S.cfg.pin="1234";
       try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
-      render();
+           var ativo = document.activeElement;
+      if (!ativo || (ativo.tagName !== "INPUT" && ativo.tagName !== "TEXTAREA")) {
+        render();
+      }
+
     }
   });
 }
@@ -314,12 +318,21 @@ function render(){
  document.getElementById("app").innerHTML=h;window.scrollTo(0,y);
  ch=document.querySelector(".chips");if(ch)ch.scrollLeft=cx;
 }
+var tSave = null;
+function saveDebounced(){
+  try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
+  clearTimeout(tSave);
+  tSave = setTimeout(function(){
+    if(dbRef) dbRef.set(S).catch(function(){});
+  }, 500);
+}
 document.addEventListener("input",function(e){
  var t=e.target;
  if(t.id==="q"){ui.q=t.value;document.getElementById("lista").innerHTML=listaHtml()}
- else if(t.dataset.k){S.cfg[t.dataset.k]=t.value.trim();save()}
- else if(t.classList.contains("obsin")){var l=line(t.dataset.l);if(l){l.obs=t.value.trim();save()}}
+ else if(t.dataset.k){S.cfg[t.dataset.k]=t.value;saveDebounced()}
+ else if(t.classList.contains("obsin")){var l=line(t.dataset.l);if(l){l.obs=t.value;saveDebounced()}}
 });
+
 document.addEventListener("change",function(e){
  var t=e.target;
  if(ui.sheet==="opc"&&t.dataset.g!==undefined){
